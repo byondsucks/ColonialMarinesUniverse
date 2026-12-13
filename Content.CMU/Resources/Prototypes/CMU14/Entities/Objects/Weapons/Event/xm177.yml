@@ -1,0 +1,94 @@
+- type: entity
+  parent: AU14WeaponRifleM16A1
+  id: CMUWeaponRifleXM177E2
+  name: XM177E2 carbine
+  description: An old design, essentially a shortened M16A1 with a collapsible stock. It is chambered in 5.56x45mm. The short length inhibits the attachment of most underbarrel attachments, and the barrel moderator prohibits the attachment of all muzzle devices.
+  components:
+  - type: Sprite
+    sprite: CMU14/Objects/Weapons/Event/xm177.rsi
+    layers:
+    - state: base
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: CMU14/Objects/Weapons/Event/xm177.rsi
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Gun
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_m16.ogg
+  - type: RMCSelectiveFire
+    baseFireModes:
+    - SemiAuto
+    recoilWielded: 1
+    recoilUnwielded: 3
+    scatterWielded: 2
+    scatterUnwielded: 12
+    baseFireRate: 8
+    burstScatterMult: 1.5
+  - type: RMCWeaponAccuracy
+    accuracyMultiplier: 1.5
+    accuracyMultiplierUnwielded: 0.85
+  - type: AttachableHolderVisuals
+    offsets:
+      rmc-aslot-stock: -0.5, 0
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-stock:
+        startingAttachable: RMCAttachmentM16StockCollapsible
+        whitelist:
+          tags:
+          - RMCAttachmentStock
+      rmc-aslot-rail:
+        whitelist:
+          tags:
+          - RMCAttachmentS5RedDotSight
+          - RMCAttachmentS6ReflexSight
+          - RMCAttachmentS42xTelescopicMiniscope
+          - RMCAttachmentRailFlashlight
+          - RMCAttachmentMagneticHarness
+      rmc-aslot-underbarrel:
+        whitelist:
+          tags:
+          - RMCAttachmentVerticalGrip
+          - RMCAttachmentFlashlightGrip
+          - RMCAttachmentLaserSight
+
+- type: entity
+  parent: CMUWeaponRifleXM177E2
+  id: CMUWeaponRifleXM177Dutch
+  name: Dutch's XM177E2 Carbine
+  description: A modified XM177 employed by Dutch's Dozen mercenaries. It has 'CLOAKER KILLER' printed on a label on the side. It is chambered in 5.56x45mm. The short length inhibits the attachment of most underbarrel attachments, and the barrel moderator prohibits the attachment of all muzzle devices.
+  components:
+  - type: RMCWeaponAccuracy
+    accuracyMultiplier: 1.5
+    accuracyMultiplierUnwielded: 0.9
+  - type: RMCSelectiveFire
+    baseFireModes:
+    - SemiAuto
+    recoilWielded: 1
+    recoilUnwielded: 3
+    scatterWielded: 1
+    scatterUnwielded: 10
+    baseFireRate: 8
+    burstScatterMult: 1.2
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: CMUMagazineRifleM16AP
+        insertSound: /Audio/_RMC14/Weapons/Guns/Reload/m41_reload.ogg
+        ejectSound: /Audio/_RMC14/Weapons/Guns/Reload/m41_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - CMUMagazineRifleM16APExt
+          - CMUMagazineRifleM16AP
+          - RMCMagazineRifleM16
+          - CMUMagazineRifleM16Extended
+

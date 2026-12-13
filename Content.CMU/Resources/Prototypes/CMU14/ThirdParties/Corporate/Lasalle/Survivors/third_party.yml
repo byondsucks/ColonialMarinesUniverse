@@ -20,6 +20,7 @@
 - type: thirdParty
   id: CMULasalleSurvLarge
   announceAsSurvivors: true
+  allowSavedCharacters: true
   displayName: Lasalle Bionational Survivors
   partyspawn: CMULasalleSurvSpawnLarge
   blacklistedGamemodes:
@@ -49,6 +50,7 @@
 - type: thirdParty
   id: CMULasalleSurvMedium
   announceAsSurvivors: true
+  allowSavedCharacters: true
   displayName: Lasalle Bionational Survivors
   partyspawn: CMULasalleSurvSpawnMedium
   blacklistedGamemodes:
@@ -77,6 +79,7 @@
 - type: thirdParty
   id: CMULasalleSurvSmall
   announceAsSurvivors: true
+  allowSavedCharacters: true
   displayName: Lasalle Bionational Survivors
   partyspawn: CMULasalleSurvSpawnSmall
   blacklistedGamemodes:

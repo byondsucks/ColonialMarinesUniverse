@@ -1,0 +1,79 @@
+- type: entity
+  parent: RMCWeaponLMGM60
+  id: CMUWeaponMinigunOlPainless
+  name: Ol' Painless
+  description: An enormous multi-barreled rotating gatling gun. This thing will no doubt pack a punch.
+  components:
+  - type: Sprite
+    sprite: CMU14/Objects/Weapons/Event/ol_painless.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Clothing
+    sprite: CMU14/Objects/Weapons/Event/ol_painless.rsi
+  - type: Gun
+    fireRate: 10
+    meleeCooldownOnShoot: false
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    - Burst
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/CMU14/Weapons/Guns/Gunshots/minigun_ol_painless.ogg
+  - type: RMCSelectiveFire
+    baseFireModes:
+    - FullAuto
+    - Burst
+    - SemiAuto
+    baseFireRate: 10
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-underbarrel:
+        startingAttachable: null
+        whitelist:
+          tags:
+          - RMCAttachmentBipod
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: CMUMagazineMinigunOlPainless
+        insertSound: /Audio/_RMC14/Weapons/Guns/Reload/gun_sg_reload.ogg
+        ejectSound: /Audio/_RMC14/Weapons/Guns/Reload/gun_sg_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - CMUMagazineMinigunOlPainless
+
+- type: entity
+  parent: CMMagazineRifleBase
+  id: CMUMagazineMinigunOlPainless
+  name: rotating ammo drum (7.62x54mmR)
+  description: A huge 7.62mm ammo drum for a huge rotary machine gun. Hard to reload, but it holds three hundred rounds.
+  components:
+  - type: Tag
+    tags:
+    - CMUMagazineMinigunOlPainless
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - RuMCCartridge762x54R
+    proto: RuMCCartridge762x54R
+    capacity: 300
+  - type: Sprite
+    sprite: CMU14/Objects/Weapons/Event/ol_painless_drum.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    slots:
+    - suitStorage
+  - type: Item
+    size: Normal
+    sprite: CMU14/Objects/Weapons/Event/ol_painless.rsi
+
+- type: Tag
+  id: CMUMagazineMinigunOlPainless

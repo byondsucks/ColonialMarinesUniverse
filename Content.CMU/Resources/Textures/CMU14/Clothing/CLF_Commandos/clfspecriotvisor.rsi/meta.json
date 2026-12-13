@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from cmss13: icons/obj/items/clothing/helmet_garb.dmi and icons/mob/humans/onmob/clothing/helmet_garb/visors.dmi (riot_shield_clf)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "helmet",
+      "directions": 4
+    }
+  ]
+}

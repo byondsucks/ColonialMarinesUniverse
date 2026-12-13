@@ -1,0 +1,59 @@
+# Survivor presets a colony can offer. Each map lists its own through `survivorpresets:`.
+
+- type: survivorPreset
+  id: CMUSurvivorPresetAny
+  category: Any
+  name: cmu-survivor-preset-any
+  job: CMSurvivor
+  weight: 2
+  standard: true
+
+- type: survivorPreset
+  id: CMUSurvivorPresetCivilian
+  category: Civilian
+  name: cmu-survivor-preset-civilian
+  job: CMSurvivor
+  weight: 2
+  standard: true
+
+- type: survivorPreset
+  id: CMUSurvivorPresetSecurity
+  category: Security
+  name: cmu-survivor-preset-security
+  job: CMSurvivorSecurity
+  standard: true
+
+- type: survivorPreset
+  id: CMUSurvivorPresetDeputy
+  category: Security
+  name: cmu-survivor-preset-deputy
+  job: CMSurvivorCMBDeputy
+  standard: true
+
+- type: survivorPreset
+  id: CMUSurvivorPresetMedical
+  category: Medical
+  name: cmu-survivor-preset-medical
+  job: CMSurvivorDoctor
+  standard: true
+
+- type: survivorPreset
+  id: CMUSurvivorPresetScience
+  category: Science
+  name: cmu-survivor-preset-science
+  job: CMSurvivorScientist
+  standard: true
+
+- type: survivorPreset
+  id: CMUSurvivorPresetEngineering
+  category: Engineering
+  name: cmu-survivor-preset-engineering
+  job: CMSurvivorEngineer
+  standard: true
+
+- type: survivorPreset
+  id: CMUSurvivorPresetCorporate
+  category: Corporate
+  name: cmu-survivor-preset-corporate
+  job: CMSurvivorCorporate
+  standard: true

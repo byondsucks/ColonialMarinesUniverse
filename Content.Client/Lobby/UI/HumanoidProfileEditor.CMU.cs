@@ -21,6 +21,7 @@ using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.NamedItems;
 using Content.Shared._RMC14.Prototypes;
 using Content.Shared.CMU14.Allegiance;
+using Content.Shared.CMU14.Survivors;
 using Content.Shared.CMU14.Origin;
 using Content.Shared.Body;
 using Content.Shared.CMU14.Threats;
@@ -95,6 +96,79 @@ public sealed partial class HumanoidProfileEditor
                 separator.Color = color;
 
             ApplyDividerColors(child, color);
+        }
+    }
+
+    // CMU14: survivor preference. The chosen category decides which survivor preset the colony
+    // gives this character; faction survivors are rolled separately and ignore it.
+    private OptionButton? _survivorPreferenceButton;
+
+    private static readonly (SurvivorPresetCategory? Category, string LocKey)[] SurvivorPreferenceOptions =
+    {
+        (null, "cmu-character-survivor-preference-any"),
+        (SurvivorPresetCategory.Civilian, "cmu-survivor-preset-civilian"),
+        (SurvivorPresetCategory.Security, "cmu-survivor-preset-security"),
+        (SurvivorPresetCategory.Medical, "cmu-survivor-preset-medical"),
+        (SurvivorPresetCategory.Science, "cmu-survivor-preset-science"),
+        (SurvivorPresetCategory.Engineering, "cmu-survivor-preset-engineering"),
+        (SurvivorPresetCategory.Corporate, "cmu-survivor-preset-corporate"),
+    };
+
+    /// <summary>
+    ///     Rebuilds the survivor preference row. Called after the job lists are released, since it lives in the
+    ///     Distress Signal job column.
+    /// </summary>
+    private void AddSurvivorPreferenceRow()
+    {
+        var button = new OptionButton { MinSize = new Vector2(170, 0) };
+        for (var i = 0; i < SurvivorPreferenceOptions.Length; i++)
+            button.AddItem(Loc.GetString(SurvivorPreferenceOptions[i].LocKey), i);
+
+        button.OnItemSelected += args =>
+        {
+            button.SelectId(args.Id);
+            SetSurvivorPreference(SurvivorPreferenceOptions[args.Id].Category);
+        };
+
+        _survivorPreferenceButton = button;
+
+        var row = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            SeparationOverride = 8,
+            Margin = new Thickness(0, 6, 0, 0),
+        };
+        row.AddChild(new Label
+        {
+            Text = Loc.GetString("cmu-character-survivor-preference"),
+            MinSize = new Vector2(170, 0),
+            ToolTip = Loc.GetString("cmu-character-survivor-preference-tooltip"),
+        });
+        row.AddChild(button);
+        DistressGovernmentJobList.AddChild(row);
+
+        UpdateSurvivorPreference();
+    }
+
+    private void SetSurvivorPreference(SurvivorPresetCategory? category)
+    {
+        Profile = Profile?.WithSurvivorPreference(category);
+        SetDirty();
+    }
+
+    private void UpdateSurvivorPreference()
+    {
+        if (_survivorPreferenceButton is not { } button)
+            return;
+
+        var current = Profile?.SurvivorPreference;
+        for (var i = 0; i < SurvivorPreferenceOptions.Length; i++)
+        {
+            if (SurvivorPreferenceOptions[i].Category != current)
+                continue;
+
+            button.SelectId(i);
+            return;
         }
     }
 
@@ -389,6 +463,7 @@ public sealed partial class HumanoidProfileEditor
         UpdateXenoPostfix();
         RefreshSynthetic();
         RefreshThreatPreferences();
+        UpdateSurvivorPreference(); // CMU14: survivor preference
     }
 
     public void RefreshRMC(SharedRMCPatronTier? tier)

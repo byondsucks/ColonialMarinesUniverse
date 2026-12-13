@@ -82,6 +82,7 @@
     shoes: AU14BootsUSArmyFilled
     head: AU14HelmetUSArmy
     mask: RMCMaskKeffiyehBlack
+    eyes: AU14GogglesM1A1Ballistic
     belt: RMCM1984BeltFilled
     pocket1: AU14PouchIFAKFill
     pocket2: AU14PouchIFAKFill
@@ -89,8 +90,6 @@
     ears: AU14HeadsetUSArmy
     suitstorage: RMCWeaponRifleM54C
   storage:
-    head:
-    - AU14GogglesM1A1Ballistic
     back:
     - RMCRadioHandheldColony
     - CMMagazineRifleM54C

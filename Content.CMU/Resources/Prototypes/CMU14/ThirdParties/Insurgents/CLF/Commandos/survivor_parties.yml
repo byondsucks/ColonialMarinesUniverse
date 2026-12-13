@@ -1,0 +1,34 @@
+
+- type: thirdParty
+  intro: cmu-survivor-intro-clf
+  story: cmu-survivor-story-clf
+  id: CMUCLFCommandoSurvivors
+  announceAsSurvivors: true
+  allowSavedCharacters: true
+  displayName: CLF Spec Ops
+  partyspawn: CMUSurvivorSpawnClfCommando
+  entrymethod: ground
+  weight: 25
+  minplayers: 0
+  maxplayers: 400
+  ghostsNeeded: 0
+  roundstart: true
+  survivorIcons:
+    Leader:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: clf_sl
+    Medic:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: clf_med
+    Technician:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: clf_engi
+    WeaponSpecialist:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: clf_spec
+    Rifleman:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: clf_mil
+    Support:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: clf_synth

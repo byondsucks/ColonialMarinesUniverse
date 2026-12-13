@@ -11,7 +11,9 @@
 - type: thirdParty
   id: CLFSurvsBig
   startingCash: null # the cell carries no colony cash
+  displayName: CLF Survivors
   announceAsSurvivors: true
+  allowSavedCharacters: true
   partyspawn: CLFSurvsSpawnBig
   blacklistedGamemodes:
     - insurgency
@@ -37,7 +39,9 @@
 - type: thirdParty
   id: CLFSurvsMedium
   startingCash: null # the cell carries no colony cash
+  displayName: CLF Survivors
   announceAsSurvivors: true
+  allowSavedCharacters: true
   partyspawn: CLFSurvsSpawnMedium
   blacklistedGamemodes:
     - insurgency
@@ -63,7 +67,9 @@
 - type: thirdParty
   id: CLFSurvsSmall
   startingCash: null # the cell carries no colony cash
+  displayName: CLF Survivors
   announceAsSurvivors: true
+  allowSavedCharacters: true
   partyspawn: CLFSurvsSpawnSmall
   blacklistedGamemodes:
     - insurgency

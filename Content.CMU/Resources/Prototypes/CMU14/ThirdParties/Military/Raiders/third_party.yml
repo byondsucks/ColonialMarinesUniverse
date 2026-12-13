@@ -10,6 +10,7 @@
 - type: thirdParty
   id: FreeCompanyRaiders
   announceAsSurvivors: true
+  allowSavedCharacters: true
   partyspawn: RaidersSpawn
   entrymethod: shuttle
   dropshippath: /Maps/CMU14/Dropships/rmc_ert_response_shuttle.yml
@@ -22,9 +23,27 @@
   announcearrival: ''
 
 - type: thirdParty
+  intro: cmu-survivor-intro-freecompany
+  story: cmu-survivor-story-freecompany
   parent: FreeCompanyRaiders
   id: FreeCompanyRaidersSurv
-  displayName: Free Company Raiders (Survivors)
+  displayName: Free Company Raiders
+  # Freelancer job icons: the raiders are freelancers, not a corporate or military unit.
+  survivorIcons:
+    Leader:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: free_sl
+    Medic:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: free_med
+    Rifleman:
+      sprite: _RMC14/Interface/cm_job_icons.rsi
+      state: free_rfn
+  announceAsSurvivors: true
+  allowSavedCharacters: true
+  survivorPool: true
+  minplayers: 0
+  partyspawn: CMUSurvivorSpawnFreeCompany
   entrymethod: ground
   weight: 2 # rare
   ghostsNeeded: 0

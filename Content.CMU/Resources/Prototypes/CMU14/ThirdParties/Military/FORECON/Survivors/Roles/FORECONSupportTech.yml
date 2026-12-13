@@ -126,6 +126,10 @@
     - CMMagazineRifleM4SPR
     - CMMagazineRifleM4SPR
     - CMMagazineRifleM4SPR
+    back:
+    - CMMarineFlask
+    - CMMRE
+    - CMCrowbar
 
 - type: playTimeTracker
   id: AU14JobFORECONSupportTech

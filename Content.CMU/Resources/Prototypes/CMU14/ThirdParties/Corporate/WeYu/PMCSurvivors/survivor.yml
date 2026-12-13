@@ -1,0 +1,386 @@
+
+# ── Role bodies ─────────────────────────────────────────────────────────────────────────────────────
+
+# Standard PMC (source: /datum/equipment_preset/survivor/pmc/standard, "Survivor - PMC Standard").
+- type: entity
+  parent: AU14BaseMobSpeciesOrganicWeYu
+  id: CMUSurvivorWyPmcStandard
+  name: PMC Operator (Surv)
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: rmc-job-name-pmc-standard
+    description: rmc-job-description-survivor-military
+    reregister: false
+    job: CMUSurvivorJobWyPmcStandard
+    raffle:
+      settings: short
+    rules: cmu-wy-pmc-survivor-rules
+
+- type: entity
+  parent: AU14BaseMobSpeciesOrganicWeYu
+  id: CMUSurvivorWyPmcMedic
+  name: PMC Medic (Surv)
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: rmc-job-name-pmc-medic
+    description: rmc-job-description-survivor-military
+    reregister: false
+    job: CMUSurvivorJobWyPmcMedic
+    raffle:
+      settings: short
+    rules: cmu-wy-pmc-survivor-rules
+
+- type: entity
+  parent: AU14BaseMobSpeciesOrganicWeYu
+  id: CMUSurvivorWyPmcEngineer
+  name: PMC Engineer (Surv)
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: rmc-job-name-pmc-engineer
+    description: rmc-job-description-survivor-military
+    reregister: false
+    # The survivor engineer runs the welder-satchel gear, not the call-in welder backpack.
+    job: CMUSurvivorJobWyPmcEngineer
+    raffle:
+      settings: short
+    rules: cmu-wy-pmc-survivor-rules
+
+- type: entity
+  parent: AU14BaseMobSpeciesOrganicWeYu
+  id: CMUSurvivorWyPmcLeader
+  name: PMC Leader (Surv)
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: rmc-job-name-pmc-leader
+    description: rmc-job-description-survivor-military
+    reregister: false
+    job: CMUSurvivorJobWyPmcLeader
+    raffle:
+      settings: short
+    rules: cmu-wy-pmc-survivor-rules
+
+- type: entity
+  parent: AU14BaseMobSpeciesOrganicWeYu
+  id: CMUSurvivorWyPmcFieldOpsLeader
+  name: PMC Field Operations Leader (Surv)
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: rmc-job-name-pmc-field-operations-leader
+    description: rmc-job-description-survivor-military
+    reregister: false
+    job: CMUSurvivorJobWyPmcFieldOpsLeader
+    raffle:
+      settings: short
+    rules: cmu-wy-pmc-survivor-rules
+
+- type: entity
+  parent: AU14BaseMobSpeciesOrganicWeYu
+  id: CMUSurvivorWyPmcSupervisor
+  name: Corporate Supervisor (Surv)
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: rmc-job-name-survivor-solaris-corporate-supervisor
+    description: rmc-job-description-survivor-military
+    reregister: false
+    job: CMUSurvivorJobWyPmcSupervisor
+    raffle:
+      settings: short
+    rules: cmu-wy-pmc-survivor-rules
+
+- type: entity
+  parent: AU14BaseMobSpeciesSyntheticProdigy
+  id: CMUSurvivorWyPmcSynth
+  name: PMC Support Synthetic (Surv)
+  components:
+  - type: NpcFactionMember
+    factions:
+    - AUWeYu
+  - type: Synth
+    generation: "rmc-species-synth-generation-third"
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: cmu-job-name-wy-pmc-synth
+    description: rmc-job-description-survivor-synth
+    reregister: false
+    job: CMUSurvivorJobWyPmcSynth
+    raffle:
+      settings: short
+    rules: cmu-wy-pmc-survivor-rules
+
+
+- type: job
+  parent: RMCSurvivorSolarisPMCStandard
+  id: CMUJobWyPmcStandard
+  hidden: false
+  # RMC14's preset points at an undefined description key; use the existing military-survivor one.
+  description: rmc-job-description-survivor-military
+  startingGear: CMUGearWyPmcStandard
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      preset: RMCSkillPresetSurvivorWeYaPMCStandard
+    - type: RMCSurvivor
+    - type: MotionDetectorTracked
+    - type: RMCAllowSuitStorage
+    - type: IntelRescueSurvivorObjective
+    - type: EquipEntityPreset
+      preset: RMCGearSurvivorPresetPMCGun
+    - type: NpcFactionMember
+      factions:
+      - AUWeYu
+    - type: JobPrefix
+      prefix: rmc-job-prefix-pmc-standard
+
+- type: job
+  parent: RMCSurvivorSolarisPMCMedic
+  id: CMUJobWyPmcMedic
+  # Survivor skills: the inherited preset for this rank, so the squad is not skill-less.
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - AUWeYu
+    - type: Skills
+      preset: RMCSkillPresetSurvivorWeYaPMCMedic
+  # Own title: the inherited Solaris job reads as a legacy colonial survivor.
+  name: rmc-job-name-pmc-medic
+  description: rmc-job-description-survivor-military
+  startingGear: CMUGearWyPmcMedic
+  hidden: false
+
+- type: job
+  parent: RMCSurvivorSolarisPMCEngineer
+  id: CMUJobWyPmcEngineer
+  # Survivor skills: the inherited preset for this rank, so the squad is not skill-less.
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - AUWeYu
+    - type: Skills
+      preset: RMCSkillPresetSurvivorWeYaPMCEngineer
+  name: rmc-job-name-pmc-engineer
+  description: rmc-job-description-survivor-military
+  startingGear: CMUGearWyPmcEngineer
+  hidden: false
+
+- type: job
+  parent: RMCSurvivorSolarisPMCLeader
+  id: CMUJobWyPmcLeader
+  # Survivor skills: the inherited preset for this rank, so the squad is not skill-less.
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - AUWeYu
+    - type: Skills
+      preset: RMCSkillPresetSurvivorWeYaPMCLeader
+  name: rmc-job-name-pmc-leader
+  description: rmc-job-description-survivor-military
+  startingGear: CMUGearWyPmcLeader
+  hidden: false
+
+- type: job
+  parent: RMCSurvivorSolarisPMCCommander
+  id: CMUJobWyPmcFieldOpsLeader
+  # Survivor skills: the inherited preset for this rank, so the squad is not skill-less.
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - AUWeYu
+    - type: Skills
+      preset: RMCSkillPresetSurvivorWeYaPMCCommander
+  name: rmc-job-name-pmc-field-operations-leader
+  description: rmc-job-description-survivor-military
+  startingGear: CMUGearWyPmcFieldOpsLeader
+  hidden: false
+
+- type: job
+  parent: RMCSurvivorSolarisCorporateSupervisor
+  id: CMUJobWyPmcSupervisor
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - AUWeYu
+  name: rmc-job-name-corp-exec-supervisor
+  description: rmc-job-description-survivor-military
+  startingGear: CMUGearWyPmcSupervisor
+  hidden: false
+
+- type: job
+  parent: CMJobBase
+  id: CMUJobWyPmcSynth
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - AUWeYu
+    - type: Skills
+      preset: RMCSkillPresetSurvivorWeYaPMCStandard
+  roundSide: ThirdParty
+  name: cmu-job-name-wy-pmc-synth
+  description: rmc-job-description-survivor-synth
+  playTimeTracker: CMUJobWyPmcSynth
+  ranks:
+    RMCRankWeYaPMCSynthetic: []
+    RMCRankCivilian: []
+  spawnMenuRoleName: Synthetic (WY Syn, Weyland-Yutani PMC, surv)
+  startingGear: CMUGearWyPmcSynth
+  greeting: cmu-wy-pmc-survivor-synth-greeting
+  joinNotifyCrew: false
+  supervisors: cm-job-supervisors-we-ya
+  accessGroups:
+  - ColonistPMC
+  hidden: false
+  # No skills/survivor components: the body carries the synthetic ones, matching the HIG synthetic role.
+
+- type: playTimeTracker
+  id: CMUJobWyPmcSynth
+
+# ── Equipment ───────────────────────────────────────────────────────────────────────────────────────
+
+- type: startingGear
+  parent: RMCGearSurvivorPMCBase
+  id: CMUGearWyPmcStandard
+  equipment:
+    jumpsuit: RMCJumpsuitVeteranPMCNoWebbingPatch
+    shoes: RMCBootsPMCFilled
+    gloves: CMUHandsVeteranPMC
+    mask: RMCMaskCoifPMC
+    ears: RMCHeadsetHvHWeYaPMC
+    outerClothing: CMArmorM4PMCLight
+    head: ArmorHelmetPMC
+    back: RMCSatchelPMC
+    belt: RMCM77BeltPMCFilledNearEmpty
+    pocket1: RMCPouchSurvivalBlackFilled
+    pocket2: RMCPouchFirstAidPMCFill
+  storage:
+    back:
+    - CMSheetMetal20
+    - RMCMREWeYa
+
+- type: startingGear
+  parent: RMCGearSurvivorPMCBase
+  id: CMUGearWyPmcSynth
+  equipment:
+    jumpsuit: RMCJumpsuitVeteranPMCNoWebbingPatch
+    outerClothing: CMArmorM4PMCSynth
+    shoes: RMCBootsPMCFilled
+    gloves: CMUHandsVeteranPMC
+    eyes: RMCSunglassesBig
+    head: ArmorHelmetPMCOfficer
+    ears: RMCHeadsetHvHWeYaPMCLeader
+    belt: RMCBeltMedicBagPMCFilled
+    back: RMCSmartpackA1White
+    pocket1: RMCPouchToolsSocFill
+    pocket2: RMCPouchConstructionFillLowGrade
+  storage:
+    back:
+    - RMCMREWeYa
+    - AU14TeleBaton
+    - CMScalpelManager
+    - CMWEYAFlask
+    - RMCZipties
+    - CMRollerBedSpawnFolded
+    - CMPortableSurgicalBedSpawnFolded
+    - CMFireExtinguisherPortable
+    - AU14CMDefibrillator
+    - CMUDefibrillatorCompactSynth
+
+- type: startingGear
+  parent: RMCGearSurvivorPMCCommander
+  id: CMUGearWyPmcFieldOpsLeader
+  equipment:
+    # The commander preset wears the same officer-pattern balaclava.
+    mask: CMUClothingMaskWYPMCOfficer
+    # Issued empty: the survivor loadout fills it with the magazines of whichever firearm the player picks.
+    belt: CMBeltMarine
+
+- type: startingGear
+  id: CMUGearWyPmcSurvEngineer
+  parent: RMCGearSurvivorPMCEngineer
+  equipment:
+    back: RMCSatchelLightpackWelder
+
+- type: job
+  parent: RMCSurvivorSolarisPMCEngineer
+  id: CMUJobWyPmcSurvEngineer
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - AUWeYu
+  startingGear: CMUGearWyPmcSurvEngineer
+
+# Armoured CMU gloves instead of the unarmoured legacy pair.
+- type: startingGear
+  parent: RMCGearSurvivorPMCMedic
+  id: CMUGearWyPmcMedic
+  equipment:
+    gloves: CMUHandsVeteranPMC
+
+# Armoured CMU gloves instead of the unarmoured legacy pair.
+- type: startingGear
+  parent: RMCGearSurvivorPMCEngineer
+  id: CMUGearWyPmcEngineer
+  equipment:
+    gloves: CMUHandsVeteranPMC
+
+# Armoured CMU gloves instead of the unarmoured legacy pair.
+- type: startingGear
+  parent: RMCGearSurvivorPMCLeader
+  id: CMUGearWyPmcLeader
+  equipment:
+    gloves: CMUHandsVeteranPMC
+    mask: CMUClothingMaskWYPMCOfficer
+
+# Armoured CMU gloves instead of the unarmoured legacy pair.
+- type: startingGear
+  parent: RMCGearSurvivorSolarisCorporateSupervisor
+  id: CMUGearWyPmcSupervisor
+  equipment:
+    gloves: CMUHandsVeteranPMC

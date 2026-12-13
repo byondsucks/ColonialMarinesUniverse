@@ -143,12 +143,27 @@ public sealed partial class RMCPlanetMapPrototypeComponent : Component
     [DataField("thirdparties")]
     public List<ProtoId<ThirdPartyPrototype>> ThirdParties = new();
 
+    /// <summary>
+    ///     CMU14: which survivor story scenario this map tells (for example <c>crash_landing</c> or
+    ///     <c>colonial_uprising</c>). Survivor factions key their spawn briefing variants by this, so maps that
+    ///     share a scenario share one piece of text instead of duplicating it per faction per map.
+    /// </summary>
+    [DataField("survivorscenario")]
+    public string? SurvivorScenario;
+
 
     [DataField("thirdpartyinterval"), AutoNetworkedField]
     public int? ThirdPartyInterval =14000;
 
     // CMU14: round-start parties with ground entry spawn at the planet's markers even when the preset forces
     // third parties onto shuttles. For planets whose survivors are placed on the map.
+    /// <summary>
+    ///     CMU14: survivor presets this colony offers, in CM-SS13's per-map `survivor_types` style. Classic
+    ///     survivors are the colony's population and are assigned independently of faction survivor voting.
+    /// </summary>
+    [DataField("survivorpresets")]
+    public List<ProtoId<Content.Shared.CMU14.Survivors.SurvivorPresetPrototype>> SurvivorPresets = new();
+
     [DataField("roundstartthirdpartiesonground")]
     public bool RoundStartThirdPartiesOnGround;
 

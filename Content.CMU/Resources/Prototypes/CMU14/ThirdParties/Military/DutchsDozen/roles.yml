@@ -1,5 +1,3 @@
-# cmss13 code/modules/gear_presets/dutch.dm and code/datums/skills/dutch.dm
-# cmss13 hands the leader, minigun, flamer and medic slots only to volunteers with 5 hours on the matching squad role.
 
 - type: job
   parent: CMJobBase
@@ -48,6 +46,23 @@
 - type: job
   parent: CMUJobDutchsDozenRifleman
   id: CMUJobDutchsDozenGrenadier
+  roundComponents:
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      state: spp_pvt
+  - type: Skills
+    skills:
+      RMCSkillCqc: 1
+      RMCSkillEngineer: 2
+      RMCSkillConstruction: 2
+      RMCSkillFirearms: 2
+      RMCSkillMedical: 1
+      RMCSkillFireman: 3
+      RMCSkillMeleeWeapons: 1
+      RMCSkillSpecialistWeapons: 2
+      RMCSkillJtac: 1
+      RMCSkillEndurance: 4
   name: cmu-dutchs-dozen-name-grenadier
   startingGear: CMUGearDutchsDozenGrenadier
 
@@ -91,6 +106,24 @@
   parent: CMUJobDutchsDozenRifleman
   id: CMUJobDutchsDozenFlamer
   roundRole: DutchsDozenFlamer
+  roundComponents:
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      state: spp_pvt
+  - type: Skills
+    skills:
+      RMCSkillCqc: 1
+      RMCSkillEngineer: 2
+      RMCSkillConstruction: 2
+      RMCSkillFirearms: 2
+      RMCSkillMedical: 1
+      RMCSkillFireman: 3
+      RMCSkillMeleeWeapons: 1
+      RMCSkillSpecialistWeapons: 2
+      RMCSkillJtac: 1
+      RMCSkillEndurance: 4
+  - type: PyroWhitelist
   name: cmu-dutchs-dozen-name-flamer
   playTimeTracker: CMUJobDutchsDozenFlamer
   startingGear: CMUGearDutchsDozenFlamer
@@ -292,6 +325,13 @@
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
+    sex: Male
+    age: 38
+    hair: RMCHumanHairMulder
+    facialHair: HumanFacialHairFiveoclock
+    hairColor: "#0f0f19"
+    eyeColor: "#8b3e13"
+    skinColor: "#B69B78"
   - type: GhostRole
     makeSentient: true
     allowSpeech: true
@@ -311,20 +351,19 @@
   equipment:
     head: RMCArmorHelmetDutch
     ears: CMUHeadsetDutchsDozen
-    jumpsuit: RMCJumpsuitDutch
+    jumpsuit: CMUJumpsuitDutch
     outerClothing: CMArmorDutchVest
     gloves: RMCHandsVeteran
     shoes: CMBootsJungleFilled
     id: CMUIDCardDutchsDozen
     pocket2: RMCPouchFirstAidERTFill
 
-# 60% in cmss13: M16 with AP mags, M16 AP rig and pouch
 - type: startingGear
   parent: CMUGearDutchsDozenBase
   id: CMUGearDutchsDozenRifleman
   equipment:
     back: RMCSatchelLightpack
-    suitstorage: AU14WeaponRifleM16A1
+    suitstorage: CMUWeaponRifleXM177Dutch
     belt: CMUBeltMarineFilledM16APDutch
     pocket1: CMUPouchMagazineLargeFilledM16AP
   storage:
@@ -343,15 +382,14 @@
     - RMCCigarettePackLuckySloths
     - RMCZippo
 
-# 30% in cmss13: M16 with an M203 and Dutch's grenadier rig
 - type: startingGear
   parent: CMUGearDutchsDozenRifleman
   id: CMUGearDutchsDozenGrenadier
   equipment:
     suitstorage: CMUWeaponRifleM16A1UGL
     belt: RMCBeltGrenadeLargeFilled
+    pocket1: CMUPouchMagazineLargeFilledM16AP
 
-# 10% in cmss13: the M60
 - type: startingGear
   parent: CMUGearDutchsDozenRifleman
   id: CMUGearDutchsDozenMachineGunner
@@ -372,13 +410,12 @@
     - RMCCigarettePackLuckySloths
     - RMCZippo
 
-# the GAU-19/H stands in for cmss13's minigun; its battery pack takes the lightpack's place
 - type: startingGear
   parent: CMUGearDutchsDozenBase
   id: CMUGearDutchsDozenMinigunner
   equipment:
-    back: AU14HAZOPSBatteryMinigunGAU19Backpack
-    suitstorage: AU14SmartGunMinigunHAZOPS
+    back: RMCSatchelLightpack
+    suitstorage: CMUWeaponMinigunOlPainless
     belt: AU14BeltHolsterPistolCultistMK45
     pocket1: CMUPouchExplosiveFilledDutchEMP
     id: CMUIDCardDutchsDozenMinigunner
@@ -387,16 +424,20 @@
     - CMUGrenadeEMPDutch
     - CMUGrenadeEMPDutch
     back:
-    - AU14MagazineMinigunHAZOPS
-    - AU14MagazineMinigunHAZOPS
+    - CMUMagazineMinigunOlPainless
+    - CMUMagazineMinigunOlPainless
+    - CMUMagazineMinigunOlPainless
+    - CMUMagazineMinigunOlPainless
+    - CMUMagazineMinigunOlPainless
+    - CMUMagazineMinigunOlPainless
 
 # the M240A2 stands in for the M240 spec flamer, the M16A1 for the XM177
 - type: startingGear
   parent: CMUGearDutchsDozenBase
   id: CMUGearDutchsDozenFlamer
   equipment:
-    back: RMCBackpackFlamer
-    suitstorage: AU14WeaponFlamerM240A2HAZOPS
+    back: CMUBackpackBroilerFlamer
+    suitstorage: CMUWeaponRifleXM177Dutch
     belt: CMUBeltMarineFilledM16APDutch
     pocket1: CMUPouchFuelTankFilledDutch
     id: CMUIDCardDutchsDozenFlamer
@@ -404,8 +445,9 @@
     outerClothing:
     - CMUGrenadeEMPDutch
     - CMUGrenadeEMPDutch
-  inhand:
-  - AU14WeaponRifleM16A1
+    # The harness fills its own tank slots; only the loose kit goes in pockets.
+  # No in-hand rifle: the survivor loadout already equips the rifle the player picks, and a second one in his
+  # hands would never be converted or cleaned up (the loadout only looks at suit storage, back and belt).
 
 - type: startingGear
   parent: CMUGearDutchsDozenBase
@@ -413,8 +455,9 @@
   equipment:
     eyes: RMCGlassesMedicalHUDGlasses
     back: RMCSatchelLightpack
-    suitstorage: AU14WeaponRifleM16A1
+    suitstorage: CMUWeaponRifleXM177Dutch
     belt: RMCBeltMedicBagERTFilled
+    # The call-in/ERT squad draws AP only; survivors carry standard magazines and upgrade a few to AP.
     pocket1: CMUPouchMagazineLargeFilledM16AP
     pocket2: RMCPouchMedkitFillAdvanced
     id: CMUIDCardDutchsDozenMedic
@@ -438,15 +481,34 @@
     - RMCCigarettePackLuckySloths
     - RMCZippo
 
-# Arnold wears a Yautja clan mask, a tech item, so every bracer's gear tracker points the hunters straight at him
+- type: entity
+  parent: RMCM2100Machete
+  id: CMUM2100MacheteArnold
+  components:
+  - type: Tag
+    tags:
+    - RMCM2100Machete
+    - Machete
+
+- type: entity
+  parent: RMCScabbardMachete
+  id: CMUScabbardMacheteArnoldFilled
+  suffix: Filled, Arnold
+  components:
+  - type: ContainerFill
+    containers:
+      item:
+      - CMUM2100MacheteArnold
+
 - type: startingGear
   parent: CMUGearDutchsDozenBase
   id: CMUGearDutchsDozenArnold
   equipment:
     head: RMCArmorHelmetDutchCap
+    eyes: CMUOpticalThermalScanner
     mask: CMUYautjaMask
-    back: RMCScabbardMacheteFilled
-    suitstorage: AU14WeaponRifleM16A1
+    back: CMUScabbardMacheteArnoldFilled
+    suitstorage: CMUWeaponRifleXM177Dutch
     belt: CMUBeltMarineFilledM16APDutch
     pocket1: CMUPouchExplosiveFilledDutchEMP
     pocket2: RMCPouchMedicalSocDutchFill
@@ -455,3 +517,89 @@
     outerClothing:
     - CMUMagazineRifleM16AP
     - CMUMagazineRifleM16AP
+
+- type: entity
+  parent: ActionMarineBase
+  id: CMUActionToggleThermalGoggles
+  name: Toggle thermal goggles
+  description: Switch the thermal imaging goggles on or off.
+  components:
+  - type: Action
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:ToggleActionEvent
+
+- type: entity
+  parent: CMGlassesM42ScoutSight
+  id: CMUOpticalThermalScanner
+  name: Optical Thermal Scanner
+  description: Thermals in the shape of glasses. This one is EMP proof.
+  components:
+  - type: Sprite
+    sprite: CMU14/Clothing/Dutch/thermal_scanner.rsi
+    layers:
+    - state: icon
+      map: [ "icon" ]
+  - type: Clothing
+    sprite: CMU14/Clothing/Dutch/thermal_scanner.rsi
+  - type: NightVisionItem
+    actionId: CMUActionToggleThermalGoggles
+    enableOnEquip: false
+    green: false
+    defaultState: Full
+    blockScopes: true
+  - type: GenericVisualizer
+    visuals:
+      enum.NightVisionItemVisuals.Active:
+        icon:
+          True: { state: icon_on }
+          False: { state: icon }
+
+- type: entity
+  parent: RMCBackpackBroiler
+  id: CMUBackpackBroilerFlamer
+  suffix: Filled
+  components:
+  - type: ItemSlots
+    slots:
+      item:
+        name: Incinerator
+        startingItem: RMCWeaponFlamerSpec
+        insertVerbText: sheath-insert-verb
+        ejectVerbText: sheath-eject-verb
+        insertSound: /Audio/_RMC14/Weapons/Guns/gun_rifle_draw.ogg
+        ejectSound: /Audio/_RMC14/Weapons/Guns/gun_rifle_draw.ogg
+        whitelist:
+          tags:
+          - RMCWeaponIncineratorM34T
+
+- type: entity
+  parent: RMCMarineUniformBase
+  id: CMUJumpsuitDutch
+  name: Dutch's Dozen uniform
+  description: A comfortable uniform worn by the Dutch's Dozen mercenaries. It's seen some definite wear and tear,
+    but is still in good condition.
+  components:
+  - type: Sprite
+    sprite: CMU14/Clothing/Dutch/jumpsuit.rsi
+  - type: Clothing
+    sprite: CMU14/Clothing/Dutch/jumpsuit.rsi
+
+# Survivor-only machine gunner. The call-in squad keeps CMUMobDutchsDozenMachineGunner; this body exists so the
+# survivor role does not have to borrow the ERT mob (and its ghost role and job).
+- type: entity
+  parent: [ CMUBaseMobDutchsDozen, CMUSurvivorBaseHumanoid ]
+  id: CMUSurvDutchsDozenMachineGunner
+  name: Dutch's Dozen Machine Gunner (Survivor)
+  components:
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: cmu-dutchs-dozen-name-machine-gunner
+    description: cmu-dutchs-dozen-ghost-description
+    rules: cmu-dutchs-dozen-ghost-rules
+    reregister: false
+    job: CMUSurvivorJobDutchsDozenMachineGunner
+    raffle:
+      settings: short

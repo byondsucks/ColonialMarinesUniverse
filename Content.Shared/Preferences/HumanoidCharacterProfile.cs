@@ -6,6 +6,7 @@ using Content.Shared._RMC14.NamedItems;
 using Content.Shared._RMC14.Xenonids.Name;
 using Content.Shared.CMU14.Medical.Blood; // CMU14
 using Content.Shared.CMU14.Allegiance;
+using Content.Shared.CMU14.Survivors;
 using Content.Shared.CMU14.Origin;
 using Content.Shared.CMU14.Preferences; // CMU14
 using Content.Shared.CMU14.Threats;
@@ -225,6 +226,14 @@ namespace Content.Shared.Preferences
         /// </summary>
         [DataField]
         public ProtoId<AllegiancePrototype>? Allegiance { get; private set; } = null;
+
+        /// <summary>
+        ///     CMU14: survivor category this character prefers. Null means no preference, and the round then picks
+        ///     any category the colony offers. Faction survivors ignore this; it only applies to the survivor
+        ///     population.
+        /// </summary>
+        [DataField]
+        public SurvivorPresetCategory? SurvivorPreference { get; private set; } = null;
 
         /// <summary>
         /// The origin selected for this character. Adds components, accents, items and traits at spawn.
@@ -519,6 +528,7 @@ namespace Content.Shared.Preferences
             FoFSide = other.FoFSide;
             FoFFallback = other.FoFFallback;
             BloodType = other.BloodType; // CMU14
+            SurvivorPreference = other.SurvivorPreference; // CMU14: survivor category
             // cmu edit start
             FoxtrotSquadOptIn = other.FoxtrotSquadOptIn;
             Religion = other.Religion;
@@ -852,6 +862,12 @@ namespace Content.Shared.Preferences
         public HumanoidCharacterProfile WithXenoPostfix(string postfix)
         {
             return new(this) { XenoPostfix = postfix };
+        }
+
+        // CMU14: survivor category preference, saved with the character.
+        public HumanoidCharacterProfile WithSurvivorPreference(SurvivorPresetCategory? preference)
+        {
+            return new HumanoidCharacterProfile(this) { SurvivorPreference = preference };
         }
 
         public HumanoidCharacterProfile WithAllegiance(ProtoId<AllegiancePrototype>? allegiance)

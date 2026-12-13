@@ -34,6 +34,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Content.Server.CMU14.Survivors.Setup; // CMU14
 
 namespace Content.Server.GameTicking
 {
@@ -51,6 +52,8 @@ namespace Content.Server.GameTicking
         [Dependency] private ThirdPartySystem _thirdParty = default!;
         [Dependency] private AllegianceSystem _allegianceSystem = default!;
         [Dependency] private OriginSystem _originSystem = default!;
+        [Dependency] private SurvivorSetupSystem _survivorSetup = default!; // CMU14
+        [Dependency] private Content.Server.CMU14.Survivors.SurvivorPresetSystem _survivorPresets = default!; // CMU14
 
         public static readonly EntProtoId ObserverPrototypeName = "MobObserver";
         public static readonly EntProtoId MentorObserverPrototypeName = "MentorObserver";
@@ -60,6 +63,7 @@ namespace Content.Server.GameTicking
         private const string AuThreatMemberJob = "AU14JobThreatMember";
         private const string AuThirdPartyLeaderJob = "AU14JobThirdPartyLeader";
         private const string AuThirdPartyMemberJob = "AU14JobThirdPartyMember";
+        private const string AuStrandedSurvivorJob = "AU14JobStrandedThirdPartyMember"; // CMU14: survivor rollers
 
         // Mainly to avoid allocations.
         private readonly List<EntityCoordinates> _possiblePositions = new();
@@ -98,6 +102,69 @@ namespace Content.Server.GameTicking
                 threatMembers,
                 thirdPartyLeaders,
                 thirdPartyMembers);
+        }
+
+        /// <summary>
+        ///     CMU14: the survivor presets this colony offers. A map lists its own pool (CM-SS13's per-map
+        ///     survivor_types); a colony that lists none falls back to the standard presets, so survivors
+        ///     spawn on every map.
+        /// </summary>
+        private List<ProtoId<Content.Shared.CMU14.Survivors.SurvivorPresetPrototype>> SurvivorPresetPool()
+        {
+            var pool = new List<ProtoId<Content.Shared.CMU14.Survivors.SurvivorPresetPrototype>>();
+
+            if (_auRoundSystem.ActivePlanet is { } mapConfig && mapConfig.SurvivorPresets.Count > 0)
+            {
+                pool.AddRange(mapConfig.SurvivorPresets);
+                return pool;
+            }
+
+            foreach (var role in _prototypeManager.EnumeratePrototypes<Content.Shared.CMU14.Survivors.SurvivorPresetPrototype>())
+            {
+                if (role.Standard)
+                    pool.Add(role);
+            }
+
+            return pool;
+        }
+
+        // CMU14 method: third-party jobs are not station jobs, so survivors are rolled from profile priorities.
+        // A player rolls survivor when a third-party job is (tied for) their highest priority.
+        private Dictionary<NetUserId, ProtoId<JobPrototype>> TakeSurvivorRollers(
+            Dictionary<NetUserId, HumanoidCharacterProfile> profiles)
+        {
+            var rollers = new Dictionary<NetUserId, ProtoId<JobPrototype>>();
+            // Gate on the factions the survivors can actually be drawn as, not merely on a party announcing as
+            // survivors: holding players for a group with no eligible faction would strand them in the lobby.
+            // CMU14: only the faction vote needs a faction. Survivors are the standard survivor population
+            // and spawn whether or not any faction is eligible.
+            if (_auRoundSystem.FactionSurvivorRound && _auRoundSystem.GetEligibleSurvivorFactions().Count == 0)
+                return rollers;
+
+            var strandedJob = new ProtoId<JobPrototype>(AuStrandedSurvivorJob);
+            foreach (var (user, profile) in profiles)
+            {
+                if (_auJobSelectionSystem.ForcedJobAssignments.ContainsKey(user)) // held for the threat vote
+                    continue;
+
+                var top = JobPriority.Never;
+                foreach (var priority in profile.JobPriorities.Values)
+                {
+                    if (priority > top)
+                        top = priority;
+                }
+
+                if (top == JobPriority.Never)
+                    continue;
+
+                // CMU14: survivors are rolled with "Stranded Third Party Member". The call-in jobs (leader and
+                // member) no longer double as survivor rollers, and the role is picked in the survivor screen,
+                // so none of these jobs promises a particular survivor role.
+                if (profile.JobPriorities.GetValueOrDefault(strandedJob) == top)
+                    rollers[user] = strandedJob;
+            }
+
+            return rollers;
         }
 
         /// <summary>
@@ -337,8 +404,55 @@ namespace Content.Server.GameTicking
             RaiseLocalEvent(new CMURoundJobsReadyEvent()); // CMU14: apply event slots after normal setup.
             List<EntityUid> spawnableStations = GetSpawnableStations();
             _sawmill.Debug($"[RoundStart] Found {spawnableStations.Count} spawnable station(s).");
+            // CMU14 Survivors Begin: survivors are kept out of station assignment and added afterwards.
+            // The scheduled survivor count is a hard cap: only the sampled players are held, vote and spawn,
+            // and every other roller continues through the normal lobby/spawn flow.
+            var eligibleSurvivorRollers = TakeSurvivorRollers(assignmentProfiles);
+            var scheduledSurvivorCount = _auRoundSystem.ScheduledSurvivorCount;
+            var survivorRollers = SurvivorRollCap.Apply(
+                eligibleSurvivorRollers,
+                scheduledSurvivorCount,
+                _robustRandom.Next);
+            _sawmill.Info(
+                $"[RoundStart] Survivors: scheduled={scheduledSurvivorCount}, eligibleRollers={eligibleSurvivorRollers.Count}, selected={survivorRollers.Count}, survivorParties=[{string.Join(", ", _auRoundSystem.SelectedThirdParties.Where(party => party.RoundStart && party.AnnounceAsSurvivors).Select(party => party.ID))}]");
+
+            // CMU14: survivors. Each roller is given one of the colony's survivor presets, chosen from
+            // their survivor preference, and seated like any other colonist job so the round's normal spawn path
+            // dresses them with the preset's own gear.
+            var factionVote = _auRoundSystem.FactionSurvivorRound;
+            var presetJobs = _survivorPresets.Assign(
+                survivorRollers.Keys.ToList(),
+                SurvivorPresetPool(),
+                user => assignmentProfiles.GetValueOrDefault(user));
+
+            var presetProfiles = new Dictionary<NetUserId, HumanoidCharacterProfile>(assignmentProfiles);
+            foreach (var (user, job) in presetJobs)
+            {
+                _auJobSelectionSystem.ForcedJobAssignments[user] = job.Id;
+                if (presetProfiles.TryGetValue(user, out var profile))
+                    presetProfiles[user] = profile.WithJobPriority(job, JobPriority.High);
+            }
+
+            // Only a faction round holds its survivors for the vote; survivors spawn with everyone else.
+            var heldSurvivors = factionVote
+                ? new Dictionary<NetUserId, ProtoId<JobPrototype>>(survivorRollers)
+                : new Dictionary<NetUserId, ProtoId<JobPrototype>>();
+
+            var stationProfiles = heldSurvivors.Count == 0
+                ? presetProfiles
+                : presetProfiles.Where(pair => !heldSurvivors.ContainsKey(pair.Key)).ToDictionary();
+
             Dictionary<NetUserId, (ProtoId<JobPrototype>?, EntityUid)> assignedJobs
-                = _stationJobs.AssignJobs(assignmentProfiles, spawnableStations);
+                = _stationJobs.AssignJobs(stationProfiles, spawnableStations);
+
+            foreach (var (user, job) in heldSurvivors)
+            {
+                assignedJobs[user] = (job, EntityUid.Invalid);
+            }
+
+            _sawmill.Debug($"[RoundStart] Survivor rollers: {survivorRollers.Count}"); // CMU14
+            // CMU14 End
+
             if (_sawmill.Level <= LogLevel.Debug)
             {
                 AuAssignmentCounts stationAssignmentCounts = GameTicker.CountAuAssignments(assignedJobs);
@@ -448,11 +562,16 @@ namespace Content.Server.GameTicking
                     _chatManager.DispatchServerMessage(playerSession,
                         Loc.GetString("job-not-available-wait-in-lobby"));
                 }
-                else
+                else if (stationJobCounts.ContainsKey(station)) // CMU14: survivors have no station
                     stationJobCounts[station] += 1;
             }
 
             _stationJobs.CalcExtendedAccess(stationJobCounts);
+
+            // CMU14: a faction survivor round holds its survivors (no body yet) so they vote on the faction and pick a
+            // role first. A normal survivor round has already given them their survivor preset job.
+            if (factionVote)
+                _survivorSetup.Begin(assignedJobs);
 
             // Spawn everybody in!
             foreach ((NetUserId player, (ProtoId<JobPrototype>? job, EntityUid station)) in assignedJobs)
@@ -469,6 +588,10 @@ namespace Content.Server.GameTicking
                 // EXCEPTION_TOLERANCE catch and called RestartRound(). Keep them in the standard
                 // pipeline so they have a body even if SpawnThirdParty later no-ops.
                 if (job != null && (job == "AU14JobThreatLeader" || job == "AU14JobThreatMember"))
+                    continue;
+
+                // CMU14: held survivors are spawned by SurvivorSetupSystem after they choose
+                if (_survivorSetup.IsHeld(player))
                     continue;
 
                 if (job == null)
@@ -595,6 +718,9 @@ namespace Content.Server.GameTicking
                 if (threatVotePrepared && ThreatSystem.IsThreatJob(job))
                     continue;
 
+                if (_survivorSetup.IsHeld(netUserId)) // CMU14: held players are released by SurvivorSetupSystem
+                    continue;
+
                 if (readySessions.TryGetValue(netUserId, out ICommonSession? session))
                     jobsAssignedList.Add(session);
             }
@@ -655,6 +781,12 @@ namespace Content.Server.GameTicking
 
         private bool IsThreatVoteRoundJoinBlocked(ICommonSession player)
         {
+            if (_survivorSetup.IsHeld(player.UserId)) // CMU14
+            {
+                _chatManager.DispatchServerMessage(player, Loc.GetString("cmu-survivor-setup-join-blocked"));
+                return true;
+            }
+
             if (!_threatVoteSystem.IsRoundJoinBlocked(player.UserId))
                 return false;
 
