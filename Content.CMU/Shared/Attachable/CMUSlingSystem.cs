@@ -1,3 +1,5 @@
+using Content.Shared.Interaction.Events;
+using Content.Shared._RMC14.Attachable.Events;
 using Content.Shared.Clothing.Components;
 using Content.Shared._RMC14.Attachable.Systems;
 using Content.Shared.CMU14.Inventory;
@@ -26,6 +28,7 @@ public sealed partial class CMUSlingSystem : EntitySystem
         SubscribeLocalEvent<CMUSlingComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<ItemComponent, InteractUsingEvent>(OnVestInteractUsing);
         SubscribeLocalEvent<CMUSlingVestComponent, GetVerbsEvent<AlternativeVerb>>(OnVestGetVerbs);
+        SubscribeLocalEvent<CMUSlingComponent, AttachableRelayedEvent<DroppedEvent>>(OnSlingDropped);
     }
 
     // nothing ever called TryRetrieveFromVest, so a rifle clipped to the vest was stuck there for good
@@ -118,11 +121,57 @@ public sealed partial class CMUSlingSystem : EntitySystem
         container.OccludesLight = false;
         if (container.Count > 0)
         {
+            if (container.ContainedEntities.Count == 1 && container.ContainedEntities[0] == rifle)
+                return true;
+
             _popup.PopupEntity(Loc.GetString("cmu-sling-vest-occupied"), vest, user);
             return false;
         }
 
         return _containers.Insert(rifle, container);
+    }
+
+    private void OnSlingDropped(Entity<CMUSlingComponent> sling, ref AttachableRelayedEvent<DroppedEvent> args)
+    {
+        if (sling.Comp.CarryMode != CMUSlingCarryMode.Vest)
+            return;
+
+        var user = args.Args.User;
+        var rifle = args.Holder;
+        if (TerminatingOrDeleted(user) || TerminatingOrDeleted(rifle))
+            return;
+
+        if (!_inventory.TryGetSlotEntity(user, "outerClothing", out var vestUid) ||
+            !HasComp<ClothingComponent>(vestUid))
+        {
+            return;
+        }
+
+        TryAttachToVest(vestUid.Value, rifle, user);
+    }
+
+    public bool TryStoreInVest(EntityUid user, EntityUid rifle, bool act)
+    {
+        if (!_attachments.HasCMUSlingCarryMode(rifle, CMUSlingCarryMode.Vest))
+            return false;
+
+        if (!_inventory.TryGetSlotEntity(user, "outerClothing", out var vestUid) ||
+            !HasComp<ClothingComponent>(vestUid))
+        {
+            return false;
+        }
+
+        if (_containers.TryGetContainer(vestUid.Value, CMUSlingVestComponent.ContainerId, out var container) &&
+            container.Count > 0)
+            return false;
+
+        if (!act)
+            return true;
+
+        if (!_hands.TryDrop(user, rifle))
+            return false;
+
+        return TryAttachToVest(vestUid.Value, rifle, user);
     }
 
     public bool TryRetrieveFromVest(EntityUid vest, EntityUid user)

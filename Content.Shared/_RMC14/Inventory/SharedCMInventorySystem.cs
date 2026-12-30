@@ -55,7 +55,9 @@ public abstract partial class SharedCMInventorySystem : EntitySystem
 
     private readonly SlotFlags[] _order =
     [
-        SlotFlags.SUITSTORAGE, SlotFlags.BELT, SlotFlags.BACK,
+        SlotFlags.SUITSTORAGE,
+        SlotFlags.OUTERCLOTHING,
+        SlotFlags.BELT, SlotFlags.BACK,
         SlotFlags.POCKET, SlotFlags.INNERCLOTHING, SlotFlags.FEET
     ];
 
@@ -518,6 +520,9 @@ public abstract partial class SharedCMInventorySystem : EntitySystem
 
     public bool Holster(EntityUid user, EntityUid item, bool act = true)
     {
+        if (_inventory.CMUTryStoreVestSling(user, item, act))
+            return true;
+
         // TODO RMC14 try uniform-attached weapon and ammo holsters first
         var validSlots = new List<HolsterSlot>();
 
@@ -774,6 +779,13 @@ public abstract partial class SharedCMInventorySystem : EntitySystem
     private bool Unholster(EntityUid user, EntityUid item, out bool stop)
     {
         stop = false;
+
+        if (_inventory.CMUTryRetrieveVestSling(user, "outerClothing", item))
+        {
+            stop = true;
+            return true;
+        }
+
         if (TryComp(item, out CMHolsterComponent? holster))
         {
             if (holster.Cooldown is { } cooldown &&

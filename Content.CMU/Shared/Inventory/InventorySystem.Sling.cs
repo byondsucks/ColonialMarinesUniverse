@@ -21,7 +21,10 @@ public abstract partial class InventorySystem
     private bool CMURejectVestSlingSuitStorage(EntityUid item, string slot)
         => slot == "suitstorage" && CMUIsVestSling(item);
 
-    private bool CMUTryRetrieveVestSling(EntityUid user, string slot, EntityUid? item)
+    public bool CMUTryStoreVestSling(EntityUid user, EntityUid item, bool act)
+        => _cmuSlings.TryStoreInVest(user, item, act);
+
+    public bool CMUTryRetrieveVestSling(EntityUid user, string slot, EntityUid? item)
         => slot == "outerClothing" &&
            item is { } vest &&
            _cmuSlings.TryRetrieveFromVest(vest, user);
